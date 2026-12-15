@@ -9,7 +9,9 @@ const path = require('path');
 const P = path.resolve(process.argv[2] || '.');
 const ONLY = (process.argv[3] || '').split(',').filter(Boolean);
 const OUT = path.join(P, 'out');
-const CHROME = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
+// 先找测试版 Chrome：测试版 Chrome（Chrome for Testing）的包名和日常用的 Chrome 不同；拿日常 Chrome 跑无头，进程没退干净时，用户在程序坞点 Chrome 就打不开窗口。
+const CFT = path.join(require('os').homedir(), '.local/opt/chrome-for-testing/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const CHROME = process.env.CHROME || [CFT, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
 const SCALE = 2;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
